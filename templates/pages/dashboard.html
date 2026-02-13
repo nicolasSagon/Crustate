@@ -1,0 +1,25 @@
+{% extends "../layouts/base.html" %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white rounded-sm border border-stroke shadow-default p-6 border-gray-200">
+        <div class="text-sm font-medium text-gray-500 mb-1">Fichiers SRT parsés</div>
+        <div class="text-3xl font-bold text-gray-800">0</div>
+    </div>
+    <div class="bg-white rounded-sm border border-stroke shadow-default p-6 border-gray-200">
+        <div class="text-sm font-medium text-gray-500 mb-1">Traductions actives</div>
+        <div class="text-3xl font-bold text-gray-800">0</div>
+    </div>
+</div>
+
+<div class="bg-white rounded-sm border border-stroke shadow-default p-8 border-gray-200">
+    <h2 class="text-2xl font-bold text-gray-800 mb-4">Bienvenue sur {{ project_name }}</h2>
+    <p class="text-gray-600 mb-6">
+        Ton système de gestion de traduction est prêt. Prépare-toi à uploader ton premier fichier !
+    </p>
+
+    <button class="bg-[#3c50e0] hover:bg-blue-700 text-white font-medium py-2.5 px-6 rounded transition">
+        + Nouveau Fichier SRT
+    </button>
+</div>
+{% endblock %}

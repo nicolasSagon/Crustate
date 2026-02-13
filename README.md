@@ -20,6 +20,42 @@
 *   **Documentation:** [Utoipa](https://github.com/juhaku/utoipa) (OpenAPI/Swagger)
 *   **Serialization:** [Serde](https://serde.rs/)
 *   **Configuration:** [Config](https://github.com/mehcode/config-rs)
+*   **Frontend Engine:** [Askama](https://github.com/djc/askama) (Type-safe template engine)
+*   **Interactive UI:** [HTMX](https://htmx.org/) (High power tools for HTML)
+*   **Styling:** [TailwindCSS](https://tailwindcss.com/) (Utility-first CSS framework)
+
+## 🎨 Frontend & Backoffice
+
+Crustate includes a server-side rendered backoffice powered by **Askama** templates and **HTMX** for interactivity, styled with **TailwindCSS**.
+
+### Directory Structure
+
+*   `templates/`: Contains all HTML templates (Askama).
+    *   `layouts/`: Base layout files (e.g., `base.html`).
+    *   `pages/`: Individual page templates.
+*   `assets/css/`: Source CSS files (Tailwind entry point).
+*   `static/`: Compiled static assets (CSS, JS, images) served by the application.
+
+### Frontend Development
+
+To work on the frontend, you'll need **Node.js** installed to run the TailwindCSS CLI.
+
+1.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+
+2.  **Start TailwindCSS in watch mode:**
+    This command watches for changes in your templates and Rust files to rebuild the CSS in real-time.
+    ```bash
+    npm run watch:css
+    ```
+
+3.  **Build validation:**
+    For production builds, generate the minified CSS:
+    ```bash
+    npm run build:css
+    ```
 
 ## 🚀 Getting Started
 
@@ -88,4 +124,3 @@ Contributions are welcome! As an open-source project, we appreciate any help to 
 ## 📄 License
 
 Distributed under the MIT License. See `LICENSE` for more information.
-

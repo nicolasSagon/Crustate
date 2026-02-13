@@ -7,13 +7,14 @@ mod services;
 use axum::{Router, routing::get};
 use std::sync::Arc;
 use utoipa::OpenApi;
+use tower_http::services::ServeDir;
 use utoipa_swagger_ui::SwaggerUi;
 use crate::configs::{settings, state};
 
 #[derive(OpenApi)]
 #[openapi(
     paths(
-        controllers::health::health_check
+        controllers::api::health::health_check
     ),
     components(
         schemas(models::outputs::health::HealthOutput)
@@ -39,7 +40,9 @@ async fn main() {
 
     let app = Router::new()
         .merge(SwaggerUi::new("/swagger-ui").url("/api-docs.json", ApiDoc::openapi()))
-        .route("/", get(controllers::health::health_check))
+        .route("/admin", get(controllers::web::dashboard::render_dashboard))
+        .route("/api", get(controllers::api::health::health_check))
+        .nest_service("/static", ServeDir::new("static"))
         .with_state(app_state);
 
     let address = format!(
