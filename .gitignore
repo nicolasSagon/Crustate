@@ -20,6 +20,10 @@ configuration/dev.toml
 configuration/staging.toml
 configuration/production.toml
 
+# Frontend generated assets
+static/css/styles.css
+node_modules/
+
 ## MACOS
 # General
 .DS_Store

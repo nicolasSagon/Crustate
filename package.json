@@ -1,0 +1,17 @@
+{
+  "name": "crustate",
+  "version": "1.0.0",
+  "description": "**Crustate** is a high-performance, open-source backoffice API designed for efficient **subtitle management**. Built with **Rust**, it aims to provide a robust, type-safe, and lightning-fast solution for handling subtitle workflows, translation management, and media accessibility data.",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "tailwindcss -i ./templates/assets/css/input.css -o ./static/css/styles.css --minify",
+    "watch:css": "tailwindcss -i ./templates/assets/css/input.css -o ./static/css/styles.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "tailwindcss": "^4.1.18"
+  }
+}
